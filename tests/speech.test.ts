@@ -80,6 +80,45 @@ describe('Fish Audio 语音模型', () => {
     await expect(speak({ text: 'y', outputFormat: 'flac' })).rejects.toSatisfy((error) => ModelError.is(error, 'UNSUPPORTED'))
   })
 
+  it('默认不发送采样参数、音量与发音词典', async () => {
+    const { requests, speak } = await host()
+    await speak({ text: 'a' })
+    for (const field of ['temperature', 'top_p', 'prosody', 'pronunciation_dictionary']) expect(requests[0].body).not.toHaveProperty(field)
+  })
+
+  it('音量并入 prosody，采样参数与发音词典映射到请求体', async () => {
+    const { requests, speak } = await host({
+      volume: -3,
+      temperature: 0.9,
+      topP: 0.5,
+      pronunciations: [
+        { key: '重', value: 'chong2', type: 'phoneme', caseSensitive: false },
+        { key: 'km/h', value: '千米每小时', type: 'alias', caseSensitive: true }
+      ]
+    })
+    await speak({ text: 'a' })
+    await speak({ text: 'b', speed: 1.5 })
+    expect(requests[0].body).toMatchObject({
+      prosody: { volume: -3 },
+      temperature: 0.9,
+      top_p: 0.5,
+      pronunciation_dictionary: [{ items: [
+        { key: '重', value: 'chong2', type: 'phoneme', case_sensitive: false },
+        { key: 'km/h', value: '千米每小时', type: 'alias', case_sensitive: true }
+      ] }]
+    })
+    expect(requests[1].body['prosody']).toEqual({ speed: 1.5, volume: -3 })
+  })
+
+  it('成对标签只发给识别它的模型，其他模型保留其中文字', async () => {
+    const { requests, speak } = await host({ models: ['s3-pro', 'drama-3', 's2.1-pro'] })
+    const text = '我没事。<whisper>你先走吧。</whisper>'
+    await speak({ text }, 's3-pro')
+    await speak({ text }, 'drama-3')
+    await speak({ text, instructions: 'sad' }, 's2.1-pro')
+    expect(requests.map((request) => request.body['text'])).toEqual([text, text, '[sad] 我没事。你先走吧。'])
+  })
+
   it('providerOptions["fish-audio"] 透传并覆盖插件字段', async () => {
     const { requests, speak } = await host()
     await speak({ text: 'a', providerOptions: { 'fish-audio': { normalize: false, latency: 'normal' }, other: {} } })

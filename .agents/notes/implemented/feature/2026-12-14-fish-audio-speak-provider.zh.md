@@ -12,6 +12,8 @@ Status: implemented
 - 音色在插件配置中以「名称 → reference_id」列出，第一项为默认；`caps.voices` 暴露名称，未知名称报错而不是静默改用默认音色。
 - `instructions` 转为方括号情绪标签，`speed` 夹到 0.5–2.0，`providerOptions["fish-audio"]` 透传请求体。
 - 文本中的方括号标签由宿主原样传给 Fish；`tagsPrompt`（默认开）时 `src/voice.ts` 用 `ctx.voice.extend` 注册一个透传扩展，只往 `<voice>` 提示追加标签用法，否则模型不知道可以写标签。
+- 成对标签（`<whisper>` 等）通过扩展的 `children` 声明，处理器从子节点还原进文本；不识别它们的模型由 `speech.ts` 去掉标签。
+- 音量、`temperature`、`top_p` 与内联发音词典作为插件配置，默认不发送，不改变原有请求。
 - HTTP 错误复用 `@chatluna/provider-aisdk` 的 `httpError` 归类，超时交给运行时的 `model.timeout`。
 
 ## Alternatives considered
@@ -21,7 +23,6 @@ Status: implemented
 - 用 Fish 官方 SDK 或 msgpack：JSON 已覆盖所需字段，内联参考音频克隆不在范围内。
 
 - 标签提示按 `@speak` 实际模型动态开关：提示是同步渲染，角色解析是异步的，改路由也没有事件，只能缓存且会过时；改用配置开关。
-- 提示 S3 的 `<whisper>…</whisper>` 作用域标签：宿主把它当子元素剥掉文字外壳，传不到 Fish。
 
 ## Consequences
 

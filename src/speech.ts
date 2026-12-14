@@ -3,11 +3,14 @@ import { httpError } from '@chatluna/provider-aisdk'
 import { ModelId, ProviderId } from '@chatluna/symbol'
 import { assignDefined, isRecord } from '@chatluna/utils/object'
 import type { Config, FishFormat } from './config'
+import { SCOPED_TAG } from './tags'
 
 export const PROVIDER_ID = ProviderId('fish-audio')
 
 const FORMATS: Record<FishFormat, string> = { mp3: 'audio/mpeg', wav: 'audio/wav', opus: 'audio/ogg' }
 const REFERENCE_ID = /^[0-9a-f]{32}$/
+/** Models that read the paired tags; the others would speak them, so they get the enclosed words only. */
+const SCOPED_MODELS: ReadonlySet<string> = new Set(['s3-pro', 's3-pro-free', 'drama-3'])
 
 export function fishProvider(config: Config, fetch: typeof globalThis.fetch): Provider {
   const models: ModelInfo[] = config.models.map((model) => ({ id: ModelId(model), capabilities: ['speak'] }))
@@ -39,13 +42,16 @@ export class FishSpeakModel implements SpeakModel {
     const body = {
       ...assignDefined(
         {
-          text: params.instructions ? `[${params.instructions}] ${params.text}` : params.text,
+          text: this.textOf(params.text, params.instructions),
           format,
           latency: this.config.latency
         },
         {
           reference_id: this.referenceOf(params.voice),
-          prosody: params.speed ? { speed: Math.min(2, Math.max(0.5, params.speed)) } : undefined
+          prosody: this.prosodyOf(params.speed),
+          temperature: this.config.temperature,
+          top_p: this.config.topP,
+          pronunciation_dictionary: this.dictionaryOf()
         }
       ),
       ...fishOptionsOf(params.providerOptions)
@@ -69,6 +75,24 @@ export class FishSpeakModel implements SpeakModel {
     const audio = Buffer.from(await response.arrayBuffer())
     if (!audio.length) throw new ProtocolError({ message: 'Fish Audio returned no audio; the text may have nothing to speak' })
     return { audio: { type: 'file', mediaType: FORMATS[format], data: { type: 'data', data: audio.toString('base64') } } }
+  }
+
+  private textOf(text: string, instructions: string | undefined) {
+    const spoken = SCOPED_MODELS.has(this.id) ? text : text.replace(SCOPED_TAG, '')
+    return instructions ? `[${instructions}] ${spoken}` : spoken
+  }
+
+  private prosodyOf(speed: number | undefined) {
+    const { volume } = this.config
+    if (!speed && !volume) return undefined
+    return assignDefined({}, { speed: speed ? Math.min(2, Math.max(0.5, speed)) : undefined, volume: volume || undefined })
+  }
+
+  private dictionaryOf() {
+    const { pronunciations } = this.config
+    if (!pronunciations.length) return undefined
+    const items = pronunciations.map(({ key, value, type, caseSensitive }) => ({ key, value, type, case_sensitive: caseSensitive }))
+    return [{ items }]
   }
 
   /** A listed name maps to its reference id, a bare id passes through, and no voice takes the first listed one. */

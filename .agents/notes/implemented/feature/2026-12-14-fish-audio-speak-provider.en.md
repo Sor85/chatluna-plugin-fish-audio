@@ -12,12 +12,13 @@ The bot needs to send voice messages in Fish Audio voices. ChatLuna v2 already s
 - Voices are configured as name → reference_id with the first as default; `caps.voices` exposes the names, and an unknown name fails instead of silently using the default voice.
 - `instructions` become a bracketed emotion tag, `speed` is clamped to 0.5–2.0, and `providerOptions["fish-audio"]` is merged into the request body.
 - Bracket tags in the text reach Fish unchanged; with `tagsPrompt` (on by default) `src/voice.ts` registers a pass-through `ctx.voice.extend` that only adds the tag usage to the `<voice>` prompt, since the model would not know to write them otherwise.
+- Paired tags (`<whisper>` and others) are declared as extension `children`; the handler restores them into the text from the child nodes, and `speech.ts` strips them for models that do not read them.
+- Volume, `temperature`, `top_p` and an inline pronunciation dictionary are plugin settings, unset by default so existing requests do not change.
 - HTTP failures reuse `httpError` from `@chatluna/provider-aisdk`; the runtime enforces `model.timeout`.
 
 ## Alternatives considered
 
 - Toggling the tag prompt by the model `@speak` actually resolves to: the prompt renders synchronously, role resolution is async and route edits emit no event, so a cache would go stale; a config switch is used instead.
-- Prompting S3's scoped `<whisper>…</whisper>` tags: the host treats them as child elements and strips them before Fish sees the text.
 
 - A `ctx.voice.handler`: covers only `<voice>`; the 说 command and `chat/before-speak` hooks bypass it, and transcoding would be ours.
 - A dedicated model tool: duplicates `<voice>` and bypasses the rich-message switch and censor hooks.

@@ -31,6 +31,9 @@ chatluna.tts.voices
 | `style` / `-s` | 文本开头的方括号情绪标签，如 `[开心] 今天天气真好` |
 | `speed` | `prosody.speed`，限制在 0.5–2.0 |
 | `outputFormat` | `format`，支持 mp3、wav、opus |
+| 配置 `volume` | `prosody.volume`（dB），为 0 时不发送 |
+| 配置 `temperature`、`topP` | `temperature`、`top_p`，留空不发送；s3-pro 系列不生效 |
+| 配置 `pronunciations` | 内联 `pronunciation_dictionary` |
 | `providerOptions["fish-audio"]` | 原样并入请求体，例如 `normalize`、`chunk_length` |
 
 ## 情绪标签
@@ -44,6 +47,7 @@ chatluna.tts.voices
 - 情绪：自由描述，放在句首，如 `[excited]`、`[sad]`、`[warm and happy]`
 - 语气与音效：任意位置，如 `[whispering]`、`[shouting]`、`[emphasis]`、`[laughing]`、`[sighing]`
 - 停顿：`[break]` 短停顿，`[long-break]` 长停顿
+- 局部语气：用成对标签包住几个字，只改变这几个字，如 `<whisper>你先走吧。</whisper>`。可用 `whisper`、`emphasis`、`soft`、`fast`、`slow`、`stress`、`forceful`；仅 s3-pro 系列与 drama-3 识别，其他模型只读出其中文字
 
 「情绪标签提示」开启（默认）时，插件把这些用法写进 `<voice>` 元素的提示，模型才会主动使用。`@speak` 指向其他语音提供方时关闭此项，否则标签会被原样读出。「说」命令中手写标签同样生效。
 
@@ -57,6 +61,10 @@ chatluna.tts.voices
 | `models` | `['s3-pro']` | 注册的模型：s3-pro、s3-pro-free、s2.1-pro、s2.1-pro-free、s2-pro、drama-3 |
 | `voices` | `[]` | 音色名称与 Reference ID，第一项为默认 |
 | `tagsPrompt` | `true` | 在 `<voice>` 提示中说明方括号标签 |
+| `volume` | `0` | 音量增减（dB） |
+| `temperature` | 空 | 表现力，0–1 |
+| `topP` | 空 | 多样性，0–1 |
+| `pronunciations` | `[]` | 发音词典：原文、读法、类型（音素 / 替换文本）、区分大小写 |
 | `format` | `mp3` | 默认音频格式 |
 | `latency` | `balanced` | normal、balanced、low（免费模型不支持 low） |
 | `baseURL` | `https://api.fish.audio` | API 地址 |
