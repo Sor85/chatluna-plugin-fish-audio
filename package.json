@@ -1,6 +1,6 @@
 {
   "name": "chatluna-plugin-fish-audio",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "为 ChatLuna 接入 Fish Audio 语音合成，让机器人发送语音消息",
   "type": "module",
   "license": "MIT",
