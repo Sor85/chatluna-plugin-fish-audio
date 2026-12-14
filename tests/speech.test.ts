@@ -140,6 +140,15 @@ describe('Fish Audio 语音模型', () => {
     await expect(speak({ text: '。' })).rejects.toSatisfy((error) => ModelError.is(error, 'PROTOCOL'))
   })
 
+  it('未填写 API Key 时插件照常加载，但不注册提供方', async () => {
+    const ctx = new Context()
+    running.push(ctx)
+    await ctx.plugin(Http)
+    await ctx.plugin(AIService, {})
+    await ctx.plugin(plugin, plugin.Config({}))
+    expect(ctx.ai.providers().some(({ id }) => id === 'fish-audio')).toBe(false)
+  })
+
   it('插件卸载时注销提供方', async () => {
     const { ctx, fiber } = await host()
     expect(ctx.ai.providers().some(({ id }) => id === 'fish-audio')).toBe(true)

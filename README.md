@@ -57,7 +57,7 @@ chatluna.tts.voices
 
 | 配置 | 默认值 | 说明 |
 | --- | --- | --- |
-| `apiKey` | 无 | Fish Audio API Key |
+| `apiKey` | 空 | Fish Audio API Key；未填写时不注册语音模型 |
 | `models` | `['s3-pro']` | 注册的模型：s3-pro、s3-pro-free、s2.1-pro、s2.1-pro-free、s2-pro、drama-3 |
 | `voices` | `[]` | 音色名称与 Reference ID，第一项为默认 |
 | `tagsPrompt` | `true` | 在 `<voice>` 提示中说明方括号标签 |

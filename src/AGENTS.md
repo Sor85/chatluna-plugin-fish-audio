@@ -2,7 +2,7 @@
 
 适用范围：`src/`。同时遵守根 `AGENTS.md`；测试见 `tests/AGENTS.md`。
 
-- `index.ts` 只把 `fishProvider` 交给 `ctx.ai.provide`，注册随插件 fiber 释放。HTTP 走 `httpFetch(ctx.http)`，宿主代理与测试的 `http/fetch` 钩子都生效。
+- `index.ts` 只把 `fishProvider` 交给 `ctx.ai.provide`；`apiKey` 不设必填（插件市场以空配置创建插件，必填项会让安装校验失败并回滚），为空时记一条警告、不注册提供方。注册随插件 fiber 释放。HTTP 走 `httpFetch(ctx.http)`，宿主代理与测试的 `http/fetch` 钩子都生效。
 - 模型 ID 就是 Fish Audio 的 `model` 请求头值，配置只列出文档中的现役模型；已弃用的 `s1` 不提供。`list('speak')` 只返回配置所选模型，其他 modality 返回空。
 - 音色：配置表第一项是默认音色；`voice` 先按名称查表，再接受 32 位十六进制 reference_id，其余名称抛 `UnsupportedError` 且不发请求，避免静默换成别的声音。表为空且未指定时不发送 `reference_id`。`caps.voices` 只列名称，供 `说 -v` 与 `<voice voice>` 使用。
 - `instructions`（`<voice style>`）写成文本开头的方括号标签：s2 及以后的模型把方括号当自由描述的情绪/语气控制。`speed` 映射到 `prosody.speed` 并夹到 Fish 允许的 0.5–2.0。

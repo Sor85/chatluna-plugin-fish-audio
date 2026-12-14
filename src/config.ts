@@ -33,8 +33,8 @@ export interface Config {
 
 export const Config: Schema<Config> = Schema.intersect([
   Schema.object({
-    apiKey: Schema.string().role('secret').required().label('API Key')
-      .description('Fish Audio 控制台「API Keys」页面生成的密钥。')
+    apiKey: Schema.string().role('secret').default('').label('API Key')
+      .description('Fish Audio 控制台「API Keys」页面生成的密钥。未填写时不注册语音模型。')
   }).description('连接'),
   Schema.object({
     models: Schema.array(Schema.union(MODELS.map((model) => Schema.const(model)))).role('checkbox')
