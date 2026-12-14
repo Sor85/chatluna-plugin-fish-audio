@@ -7,6 +7,7 @@ ChatLuna v2 外部插件：把 Fish Audio 语音合成注册为 ChatLuna 的语�
 - `@chatluna/*` 依赖来自 v2 workspace；源码目录不安装依赖、不生成锁文件。同步使用 `node scripts/sync-to-v2.mjs --once`，不加 `--once` 持续监听；宿主默认 `../../chatluna-v2-mirror`，可用 `CHATLUNA_V2_ROOT` 覆盖。
 - 首次同步或依赖变化后，在宿主执行 `yarn install`；构建执行 `yarn yakumo build fish-audio`。在宿主 `external/fish-audio` 执行 `yarn typecheck` 和 `yarn test`。
 - 测试凭据只通过环境变量或宿主配置传入，不写入源码、报告或日志。不自行创建分支、提交或发布。协议 MIT。
+- 发布到 npm：修改 `package.json` 的 `version` 并提交推送后，执行 `node scripts/publish.mjs`，细节见 `scripts/AGENTS.md`。源码仓库为 `Sor85/chatluna-plugin-fish-audio`。
 
 ## 通用约定
 
@@ -16,5 +17,5 @@ ChatLuna v2 外部插件：把 Fish Audio 语音合成注册为 ChatLuna 的语�
 ## 子目录说明
 
 - `src/AGENTS.md`：配置、请求映射与错误归类。
-- `scripts/AGENTS.md`：源码同步。
+- `scripts/AGENTS.md`：源码同步与 npm 发布。
 - `tests/AGENTS.md`：单元测试与沙盒验收。
