@@ -1,0 +1,75 @@
+{
+  "name": "chatluna-plugin-fish-audio",
+  "version": "0.0.1",
+  "description": "为 ChatLuna 接入 Fish Audio 语音合成，让机器人发送语音消息",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "chatluna-plugin",
+    "tts",
+    "voice",
+    "fish-audio"
+  ],
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-to-v2.mjs --once",
+    "sync:watch": "node scripts/sync-to-v2.mjs",
+    "build": "yakumo build",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "@chatluna/ai": ">=2.0.0-alpha.0",
+    "@chatluna/provider-aisdk": ">=2.0.0-alpha.0",
+    "@chatluna/schema": ">=2.0.0-alpha.0",
+    "@chatluna/symbol": ">=2.0.0-alpha.0",
+    "@chatluna/utils": ">=2.0.0-alpha.0",
+    "cordis": "^4.0.0-rc.12"
+  },
+  "devDependencies": {
+    "@chatluna/ai": "workspace:*",
+    "@chatluna/ai-runtime": "workspace:*",
+    "@chatluna/chat-voice": "workspace:*",
+    "@chatluna/provider-aisdk": "workspace:*",
+    "@chatluna/schema": "workspace:*",
+    "@chatluna/symbol": "workspace:*",
+    "@chatluna/utils": "workspace:*",
+    "@cordisjs/plugin-http": "^1.5.2",
+    "@cordisjs/unyaml": "^3.0.0",
+    "@types/node": "^24.0.0",
+    "cordis": "4.0.0-rc.12",
+    "typescript": "7.0.2",
+    "vitest": "^3.2.4"
+  },
+  "cordis": {
+    "description": {
+      "zh": "接入 Fish Audio 语音合成，作为 ChatLuna 的语音模型发送语音消息",
+      "en": "Fish Audio text-to-speech as a ChatLuna speech model for voice messages"
+    },
+    "service": {
+      "required": [
+        "http",
+        "ai"
+      ],
+      "optional": [
+        "voice"
+      ]
+    }
+  }
+}
