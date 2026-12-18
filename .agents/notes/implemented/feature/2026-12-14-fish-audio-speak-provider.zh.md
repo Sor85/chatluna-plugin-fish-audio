@@ -4,7 +4,7 @@ Status: implemented
 
 ## Problem
 
-机器人需要用 Fish Audio 的音色发送语音消息。ChatLuna v2 已有 `<voice>` 元素（`@chatluna/chat-voice`）、「说」命令（`@chatluna/chat-tts`）、`chat/before-speak` 钩子和平台语音转码，它们都经 `ctx.speak` 调用 `@speak` 角色解析出的语音模型。
+机器人需要用 Fish Audio 的音色发送语音消息。ChatLuna v2 已有 `<voice>` 元素（`@chatluna/voice`）、「说」命令（`@chatluna/tts`）、`chat/before-speak` 钩子和平台语音转码，它们都经 `ctx.speak` 调用 `@speak` 角色解析出的语音模型。
 
 ## Decision
 
@@ -26,5 +26,5 @@ Status: implemented
 
 ## Consequences
 
-- 需要宿主加载 chat-voice 或 chat-tts、transform；路由中有多个语音提供方时需把 `@speak` 指向 `fish-audio:<模型>`。
+- 需要宿主加载 voice 或 tts、transform；路由中有多个语音提供方时需把 `@speak` 指向 `fish-audio:<模型>`。
 - s1 模型不提供；它的圆括号情绪标签与方括号写法不兼容。

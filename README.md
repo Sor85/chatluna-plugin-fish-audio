@@ -4,7 +4,7 @@
 
 ## 前置条件
 
-- 已启用 `@chatluna/chat-voice`（`<voice>` 元素）或 `@chatluna/chat-tts`（「说」命令），以及 `@chatluna/transform`；OneBot 等平台的语音格式转换需要 ffmpeg。
+- 已启用 `@chatluna/voice`（`<voice>` 元素）或 `@chatluna/tts`（「说」命令），以及 `@chatluna/transform`；OneBot 等平台的语音格式转换需要 ffmpeg。
 - 会话的富消息设置中开启「音频」，模型才会看到 `<voice>` 元素。
 - Fish Audio 账户有可用余额，或使用带 `-free` 的模型。
 

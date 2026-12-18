@@ -53,11 +53,11 @@
   "devDependencies": {
     "@chatluna/ai": "workspace:*",
     "@chatluna/ai-runtime": "workspace:*",
-    "@chatluna/chat-voice": "workspace:*",
     "@chatluna/provider-aisdk": "workspace:*",
     "@chatluna/schema": "workspace:*",
     "@chatluna/symbol": "workspace:*",
     "@chatluna/utils": "workspace:*",
+    "@chatluna/voice": "workspace:*",
     "@cordisjs/plugin-http": "^1.5.2",
     "@cordisjs/unyaml": "^3.0.0",
     "@types/node": "^24.0.0",

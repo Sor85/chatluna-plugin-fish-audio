@@ -1,7 +1,7 @@
 import { Context } from 'cordis'
 import Http from '@cordisjs/plugin-http'
 import AIService from '@chatluna/ai-runtime'
-import type { VoiceExtension, VoiceRequest } from '@chatluna/chat-voice'
+import type { VoiceExtension, VoiceRequest } from '@chatluna/voice'
 import { afterEach, describe, expect, it } from 'vitest'
 import * as plugin from '../src'
 import { scopedTextOf, TAGS_PROMPT } from '../src/voice'

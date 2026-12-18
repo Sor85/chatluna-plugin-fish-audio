@@ -1,5 +1,5 @@
 import type { Context } from 'cordis'
-import type { VoiceChildSpec, VoiceExtension, VoiceRequest } from '@chatluna/chat-voice'
+import type { VoiceChildSpec, VoiceExtension, VoiceRequest } from '@chatluna/voice'
 import { SCOPED_DESCRIPTIONS, SCOPED_TAG, SCOPED_TAGS, type ScopedTag } from './tags'
 
 /** Every model the plugin offers reads square-bracket cues; s1's parenthesized set is not offered. */

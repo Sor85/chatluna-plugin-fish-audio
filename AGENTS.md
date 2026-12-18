@@ -11,7 +11,7 @@ ChatLuna v2 外部插件：把 Fish Audio 语音合成注册为 ChatLuna 的语�
 
 ## 通用约定
 
-- 插件只做语音模型提供方，不注册工具、命令或元素（唯一例外是 `src/voice.ts` 给宿主 `<voice>` 追加标签提示）：发送入口、平台语音转码、富消息「音频」开关和 `chat/before-speak` 钩子都由宿主 `@chatluna/chat-voice`、`@chatluna/chat-tts` 与 `@chatluna/transform` 负责。决策见 `.agents/notes/implemented/feature/2026-12-14-fish-audio-speak-provider.{zh,en}.md`。
+- 插件只做语音模型提供方，不注册工具、命令或元素（唯一例外是 `src/voice.ts` 给宿主 `<voice>` 追加标签提示）：发送入口、平台语音转码、富消息「音频」开关和 `chat/before-speak` 钩子都由宿主 `@chatluna/voice`、`@chatluna/tts` 与 `@chatluna/transform` 负责。决策见 `.agents/notes/implemented/feature/2026-12-14-fish-audio-speak-provider.{zh,en}.md`。
 - 使用 Cordis 4 生命周期、`@chatluna/schema` 与 `ctx.ai.provide`；不引入 Koishi v1 插件依赖、LangChain 或 Zod。
 
 ## 子目录说明

@@ -4,7 +4,7 @@ Status: implemented
 
 ## Problem
 
-The bot needs to send voice messages in Fish Audio voices. ChatLuna v2 already ships the `<voice>` element (`@chatluna/chat-voice`), the 说 command (`@chatluna/chat-tts`), the `chat/before-speak` hooks and platform voice transcoding, all of which call the `@speak` model through `ctx.speak`.
+The bot needs to send voice messages in Fish Audio voices. ChatLuna v2 already ships the `<voice>` element (`@chatluna/voice`), the 说 command (`@chatluna/tts`), the `chat/before-speak` hooks and platform voice transcoding, all of which call the `@speak` model through `ctx.speak`.
 
 ## Decision
 
@@ -26,5 +26,5 @@ The bot needs to send voice messages in Fish Audio voices. ChatLuna v2 already s
 
 ## Consequences
 
-- The host must load chat-voice or chat-tts plus transform; with several speech providers, route `@speak` to `fish-audio:<model>`.
+- The host must load voice or tts plus transform; with several speech providers, route `@speak` to `fish-audio:<model>`.
 - The s1 model is not offered; its parenthesised emotion tags differ from the bracket syntax.
